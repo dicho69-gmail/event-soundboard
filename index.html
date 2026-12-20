@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event Sound Board — Privacy Policy</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+    max-width: 44rem; margin: 0 auto; padding: 2rem 1.25rem 4rem;
+  }
+  h1 { font-size: 1.6rem; margin-bottom: .25rem; }
+  h2 { font-size: 1.2rem; margin-top: 2.25rem; }
+  h3 { font-size: 1rem; margin-top: 1.5rem; }
+  .meta { opacity: .7; font-size: .9rem; margin-top: 0; }
+  hr { border: 0; border-top: 1px solid currentColor; opacity: .2; margin: 3.5rem 0; }
+  ul { padding-left: 1.2rem; }
+  code { font-size: .9em; }
+</style>
+</head>
+<body>
+
+<section id="en" lang="en">
+
+<h1>Privacy Policy</h1>
+<p class="meta">Event Sound Board · Last updated: 20 December 2026</p>
+
+<h2>In short</h2>
+<p>
+  Event Sound Board collects, stores and transmits no personal data. The app makes
+  no internet connections of its own. There are no user accounts, no sign-in, no
+  telemetry, no analytics and no advertising. Everything the app creates stays on
+  the device it is installed on. The app can listen to a microphone to lower the
+  music while you speak, but it only measures loudness — nothing is recorded.
+</p>
+
+<h2>Data controller</h2>
+<p>
+  Johannes Dirnberger<br>
+  Schulstraße 6<br>
+  4312 Ried in der Riedmark<br>
+  Austria<br>
+  <a href="mailto:dicho69@hotmail.com">dicho69@hotmail.com</a>
+</p>
+
+<h2>What the app stores on your device</h2>
+<p>
+  The app creates the following files in the signed-in user's
+  <code>%AppData%\SoundBoard</code> folder:
+</p>
+<ul>
+  <li>
+    <strong>data.json</strong> — your configuration: tab names, button labels and
+    colours, grid sizes, the file paths of the sounds you assigned, volumes, the
+    chosen playback and recording devices, your keyboard and MIDI assignments, and
+    the remote control's settings. Remote control passwords are stored only as a
+    PBKDF2 hash, never as text.
+  </li>
+  <li>
+    <strong>profiles\*.json</strong> — one file per profile, each holding that
+    profile's tabs, buttons and playlist.
+  </li>
+  <li>
+    <strong>playlog.csv</strong> — a running list of what was played: time, where it
+    was triggered from, tab, label and the file's path. It is switched on by default
+    and can be switched off in the app. Deleting the file is enough to erase it.
+  </li>
+  <li>
+    <strong>web-cert.pfx</strong> — a self-signed certificate the app generates when
+    you enable the encrypted (HTTPS) remote control. It never leaves the device and
+    is not submitted to any certificate authority.
+  </li>
+</ul>
+<p>
+  These files contain no personal data unless you enter such data yourself as a
+  label or use it in a filename. Your MP3 files are not copied; the app only
+  remembers where they are. Uninstalling the app through Windows does not remove
+  these files automatically, and you may delete them by hand at any time.
+</p>
+
+<h2>Microphone</h2>
+<p>
+  The app can lower the music automatically while someone speaks into a microphone.
+  This feature is switched off until you enable it and pick an input device. While it
+  runs, the app reads the input only to calculate its loudness; the audio is not
+  recorded, not written to disk, not played back and not transmitted. Only the
+  measured level is used, to decide whether the music should duck. Windows asks for
+  microphone permission, which you can withdraw at any time in the system settings.
+</p>
+
+<h2>Keyboard shortcuts and MIDI</h2>
+<p>
+  Shortcuts that work while another app has the focus are registered with Windows for
+  those specific key combinations only — the app does not read your other keystrokes
+  and has no keylogger. If you connect a MIDI device, the app receives only its note
+  and controller messages, and only while you have selected that device. Which
+  combination or control triggers which action is stored in <code>data.json</code>.
+</p>
+
+<h2>Internet connections</h2>
+<p>
+  The app connects neither to the publisher's servers nor to any third party. No
+  usage data, crash reports, device identifiers or content are transmitted. The app
+  does not check for updates either — updates are distributed solely through the
+  Microsoft Store.
+</p>
+
+<h2>Remote control on your local network</h2>
+<p>
+  The app can start a small web server so that the soundboard can be operated from
+  another device on the same network through a browser. This feature is optional and
+  can be switched off at any time.
+</p>
+<ul>
+  <li>
+    The web server is reachable only within the network the device is connected to.
+    Ports 8080 (unencrypted) and 8443 (HTTPS) are used by default; both can be
+    changed, and HTTPS can be disabled.
+  </li>
+  <li>
+    Only the soundboard's display data is transmitted — tab and button labels,
+    playlist entries and playback state — along with the browser's control commands.
+    The audio files themselves are not transmitted; playback always happens on the
+    PC running the app.
+  </li>
+  <li>
+    The server keeps no logs. Neither IP addresses nor requests are recorded.
+  </li>
+  <li>
+    <strong>The remote control can be protected with a password.</strong> With one set,
+    every device has to sign in once. Only a PBKDF2 hash of it is stored in the file
+    data.json, never the password itself. Without a password, anyone on the same
+    network who knows the address can control playback and see your labels. Over HTTP
+    the password is sent unencrypted, over HTTPS it is not. On networks you do not
+    control, use the feature only with a password and HTTPS, or switch it off.
+  </li>
+  <li>
+    Besides the full password there can be a second one for guests. It unlocks only
+    the tabs you release for them and is stored the same way, as a hash.
+  </li>
+</ul>
+
+<h2>Microsoft Store</h2>
+<p>
+  The app is obtained and updated through the Microsoft Store. In doing so Microsoft
+  processes its own data, for example about downloads and licensing, over which the
+  publisher of this app has no control. Microsoft's
+  <a href="https://privacy.microsoft.com/en-us/privacystatement">privacy statement</a>
+  applies.
+</p>
+
+<h2>Your rights</h2>
+<p>
+  Because no personal data is transmitted to or stored by the publisher, there is no
+  data to disclose, correct, delete or port. The configuration stored locally is
+  under your control alone. For any questions, contact us at the address above.
+</p>
+
+<h2>Changes</h2>
+<p>
+  Should the app's behaviour change in ways relevant to privacy, this policy will be
+  updated. The version published at this address is the one that applies; the date
+  above states its revision.
+</p>
+
+</section>
+
+</body>
+</html>
